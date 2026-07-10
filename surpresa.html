@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Feliz Aniversário, Viltcha</title>
+<meta name="description" content="Uma carta de amor digital para Viltcha Yolene Mateus Correia." />
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="reveal-overlay" aria-hidden="true"></div>
+
+<div class="effects-layer" id="hearts-field" aria-hidden="true"></div>
+<canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+<div id="confetti-field" aria-hidden="true"></div>
+
+<audio id="bg-audio" src="audio/musica.mp3" loop preload="auto"></audio>
+
+<main class="page">
+
+  <!-- ================= CABEÇALHO ================= -->
+  <section class="hero">
+    <span class="hero-eyebrow">11 de julho de 2026</span>
+    <h1 class="hero-title">Feliz Aniversário</h1>
+    <p class="hero-name">Viltcha Yolene Mateus Correia</p>
+    <span class="hero-age">22 anos de luz</span>
+    <p class="hero-message">
+      Hoje o mundo celebra os teus 22 anos, mas o meu coração celebra o privilégio
+      de poder amar uma mulher tão extraordinária.
+    </p>
+    <span class="hero-scroll-hint">Desliza para continuar</span>
+  </section>
+
+  <!-- ================= POEMA ================= -->
+  <section class="section" data-reveal id="poem-section">
+    <span class="section-label">Um poema para ti</span>
+    <div class="poem-card">
+      <div id="poem-text"></div>
+    </div>
+  </section>
+
+  <!-- ================= CARTA ================= -->
+  <section class="section" data-reveal id="letter-section">
+    <span class="section-label">A carta</span>
+    <div class="letter-card">
+      <div class="letter-signature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10.2-9.3C.4 9.1 1.4 5.7 4.4 4.6c2.1-.8 4.3 0 5.6 1.8.5.7 1.5.7 2 0C13.3 4.6 15.5 3.8 17.6 4.6c3 1.1 4 4.5 2.6 7.1C17.5 16.4 12 21 12 21z"/></svg>
+      </div>
+      <div id="letter-text" class="letter-text"></div>
+    </div>
+  </section>
+
+  <!-- ================= CARROSSEL ================= -->
+  <section class="section" data-reveal id="gallery-section">
+    <span class="section-label">MINHA MODELO</span>
+    <div class="carousel">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Para adicionar mais fotos, basta duplicar um bloco <div class="carousel-slide">
+               e apontar para img/fotoN.jpg — o JavaScript adapta-se automaticamente. -->
+          <div class="carousel-slide">
+            <img src="img/foto1.jpg" alt="Momento especial 1" loading="lazy" />
+            <span class="carousel-caption">Momento 01</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto2.jpg" alt="Momento especial 2" loading="lazy" />
+            <span class="carousel-caption">Momento 02</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto3.jpg" alt="Momento especial 3" loading="lazy" />
+            <span class="carousel-caption">Momento 03</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto4.jpg" alt="Momento especial 4" loading="lazy" />
+            <span class="carousel-caption">Momento 04</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto5.jpg" alt="Momento especial 5" loading="lazy" />
+            <span class="carousel-caption">Momento 05</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto6.jpg" alt="Momento especial 6" loading="lazy" />
+            <span class="carousel-caption">Momento 06</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto7.jpg" alt="Momento especial 7" loading="lazy" />
+            <span class="carousel-caption">Momento 07</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto8.jpg" alt="Momento especial 8" loading="lazy" />
+            <span class="carousel-caption">Momento 08</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto9.jpg" alt="Momento especial 9" loading="lazy" />
+            <span class="carousel-caption">Momento 09</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto10.jpg" alt="Momento especial 10" loading="lazy" />
+            <span class="carousel-caption">Momento 10</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="img/foto11.jpg" alt="Momento especial 11" loading="lazy" />
+            <span class="carousel-caption">Momento 11</span>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="Foto anterior">&#8249;</button>
+      <button class="carousel-arrow carousel-next" id="carousel-next" aria-label="Próxima foto">&#8250;</button>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+  <!-- ================= AÇÕES ================= -->
+  <section class="section" data-reveal id="actions-section">
+    <div class="actions-row">
+      <button class="pill-button" id="replay-all">
+        <span aria-hidden="true">&#8635;</span> Ver outra vez
+      </button>
+      <button class="pill-button" id="replay-audio">
+        <span aria-hidden="true">&#9835;</span> Ouvir novamente
+      </button>
+    </div>
+    <p class="timer-chip">Estás aqui há <span id="page-timer">00:00:00</span></p>
+  </section>
+
+  <!-- ================= CÓDIGOS DE RECARGA ================= -->
+  <section class="section" data-reveal id="codes-section">
+    <span class="section-label">Um mimo para ti</span>
+    <div class="codes-grid">
+      <div class="code-card">
+        <p class="code-card-label">Código 01</p>
+        <p class="code-card-value">*100*8977356364804#</p>
+        <button class="copy-code-btn" data-code="*100*8977356364804#">Copiar</button>
+        <span class="copy-feedback" role="status"></span>
+      </div>
+      <div class="code-card">
+        <p class="code-card-label">Código 02</p>
+        <p class="code-card-value">*100*6259852504054#</p>
+        <button class="copy-code-btn" data-code="*100*6259852504054#">Copiar</button>
+        <span class="copy-feedback" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <p>Feito com todo o amor do mundo, exclusivamente para ti.</p>
+    <p>Feliz aniversário, <strong>meu amor</strong>.</p>
+    <p>Que Deus continue iluminando cada passo da tua vida.</p>
+    <p>Eu amo-te infinitamente.</p>
+  </footer>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
